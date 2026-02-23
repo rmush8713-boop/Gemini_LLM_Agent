@@ -24,11 +24,14 @@ def get_files_info(working_directory, directory = "."):
             raise Exception('Error: "{directory}" is not a directory')
         
         content_list = os.listdir(target_dir)
+        file_info = []
         for cont in content_list:
             path = os.path.join(target_dir, cont)
             size = os.path.getsize(path)
             isdir = os.path.isdir(path)
-            return f"-{cont}, file_size={size}, is_dir={isdir}"
+            file_info.append(f"-{cont}, file_size={size}, is_dir={isdir}")
+        return "\n".join(file_info)
+        
     except Exception as e:
         return e
 

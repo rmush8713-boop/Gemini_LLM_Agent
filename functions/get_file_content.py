@@ -5,7 +5,7 @@ schema_get_files_content = types.FunctionDeclaration(
     name="get_file_content",
     description="Show content of the file in a specified directory relative to the working directory, providing file content in text output, limiting to sertain amount of max characters",
     parameters=types.Schema(type=types.Type.OBJECT, 
-                            properties={"directory": types.Schema(
+                            properties={"file_path": types.Schema(
                                 type=types.Type.STRING, 
                                 description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
 ),},),)

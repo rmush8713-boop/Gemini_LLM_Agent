@@ -5,7 +5,7 @@ schema_write_file = types.FunctionDeclaration(
     name="write_file",
     description="Write text in to file in a specified directory relative to the working directory",
     parameters=types.Schema(type=types.Type.OBJECT, 
-                            properties={"directory": types.Schema(
+                            properties={"file_path": types.Schema(
                                 type=types.Type.STRING, 
                                 description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
 ),},),)

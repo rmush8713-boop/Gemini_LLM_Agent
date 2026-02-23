@@ -6,7 +6,7 @@ schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
     description="Run python file in a specified directory relative to the working directory",
     parameters=types.Schema(type=types.Type.OBJECT, 
-                            properties={"directory": types.Schema(
+                            properties={"file_path": types.Schema(
                                 type=types.Type.STRING, 
                                 description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
 ),},),)
@@ -25,7 +25,7 @@ def run_python_file(working_directory, file_path, args=None):
         if not abs_target.endswith("py"):
             raise Exception(f'Error: "{file_path}" is not a Python file')
         
-        command = ["python", abs_target]
+        command = ["python3", abs_target]
         output = []
         if args != None:
             command.extend(args)
@@ -34,8 +34,8 @@ def run_python_file(working_directory, file_path, args=None):
         if CompletedProcess.returncode != 0:
             output.append(f"Process exited with code {CompletedProcess.returncode}")
 
-        if CompletedProcess.stderr and CompletedProcess.stdout != True:
-            return "No outout produced"
+        if not CompletedProcess.stderr and not CompletedProcess.stdout:
+            return "No output produced"
             
         if CompletedProcess.stdout:
             output.append(f"STDOUT:\n {CompletedProcess.stdout}")

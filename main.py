@@ -33,7 +33,8 @@ def main():
 
     if response.function_calls:
         for call in response.function_calls:
-            print(f"{call.name}({call.args})")
+            func_call_result = call_function(call, verbose=True)
+            print(f"-> {func_call_result.parts[0].function_response.response}")
     else:
         print(f"Response:\n{response.text}")
 
